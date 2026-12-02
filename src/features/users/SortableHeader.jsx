@@ -16,8 +16,18 @@ export default function SortableHeader({
   }
 
   return (
-    <th>
-      <button type="button" onClick={handleClick}>
+    <th aria-sort={
+      isActive
+        ? order === "asc"
+          ? "ascending"
+          : "descending"
+        : "none"
+    }>
+      <button
+        type="button"
+        onClick={handleClick}
+        aria-label={`Sort by ${label}`}
+      >
         {label}
         {isActive && (order === "asc" ? " ▲" : " ▼")}
       </button>
